@@ -1,0 +1,7 @@
+blinker==1.4
+cryptography==3.4.8
+rsa==4.9
+websockets==10.4
+bcrypt
+pycryptodome
+PyYAML==6.0

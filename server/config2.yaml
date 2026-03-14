@@ -1,0 +1,48 @@
+# Group members: Aidan, Avintha, Abdullah, Dean, and Kian
+# Group number: UG-91
+
+# SOCP Server Bootstrap Configuration
+# This file defines the server's identity and bootstrap peer list for server-to-server mesh networking
+
+# This server's identity
+server:
+  # UUID v4 identifier for this server (REQUIRED - must be unique across network)
+  server_id: "36846b25-51bd-4d37-9897-8c4dd7dce141"
+
+  # WebSocket bind address
+  host: "localhost"
+  port: 8081
+
+  # Display name for logging (optional)
+  name: "Server B"
+
+  # Database name (optional - defaults to "chat.db")
+  database: "chat2.db"
+
+# Bootstrap peer servers (static list with pinned public keys)
+# These are the introducer servers this server will connect to on startup
+# Format follows SOCP §8.1 requirements
+# bootstrap_servers:
+  # Example peer server
+  # - server_id: "550e8400-e29b-41d4-a716-446655440001"
+  #   host: "localhost"
+  #   port: 8081
+  #   # RSA-4096 public key (PEM format, base64url encoded without padding)
+  #   # This is a pinned key for security - server will reject connections with mismatched keys
+  #   pubkey: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQ0lqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FnOEFNSUlDQ2dLQ0FnRUF1VEUxVmFMZTBxRnhSb0tMdHd0TQpuS3RTVjNIWmVPUFE3YW5kd3JmV0JwM2JmMGRlMHhjY3hYdEpYcVN0bDRsWHBhSVE4YnN0ZGlHRnFGaVBrVUF4CmVmT1BWTGZmUGJmcmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmYKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t"
+  #   # Optional: display name for logging
+  #   name: "Server B"
+
+  # Add more bootstrap servers as needed
+  # - server_id: "550e8400-e29b-41d4-a716-446655440002"
+  #   host: "example.com"
+  #   port: 8080
+  #   pubkey: "..."
+  #   name: "Server C"
+
+# Notes:
+# - At least one bootstrap server is recommended for joining the network
+# - Bootstrap list can be empty for the first/introducer server in the network
+# - All server_id values MUST be valid UUID v4 identifiers (SOCP §5.1)
+# - Public keys must be RSA-4096 in PEM format, base64url encoded (no padding)
+# - Duplicate server_ids in bootstrap list will be rejected
